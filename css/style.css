@@ -1,0 +1,528 @@
+/* ==========================================================================
+   HeartCare Clinic - base stylesheet (loaded by every page)
+   1. Design tokens   2. Reset   3. Typography   4. Buttons
+   5. Forms           6. Badges  7. Alerts       8. Utilities
+   public.css adds the home, login and register pages.
+   dashboard.css adds the layout of the four role dashboards.
+   ========================================================================== */
+
+/* 1. Design tokens ------------------------------------------------------- */
+:root {
+  --ink: #10243a;
+  --ink-soft: #3d5167;
+  --muted: #6b7f93;
+  --surface: #ffffff;
+  --page: #f4f7fa;
+  --mist: #e8eef4;
+  --line: #d9e3ec;
+  --red: #c4223a;
+  --red-dark: #9e1a2e;
+  --red-soft: #fbe9ec;
+  --blue: #2f6486;
+  --blue-soft: #e6f0f7;
+  --green: #1f7a4d;
+  --green-soft: #e3f4ea;
+  --amber: #a15c00;
+  --amber-soft: #fdf1dc;
+  --violet: #5b3fa8;
+  --violet-soft: #efeafb;
+  --grey-soft: #eef1f4;
+
+  --font-heading: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(16, 36, 58, 0.05), 0 8px 24px -16px rgba(16, 36, 58, 0.25);
+  --shadow-lift: 0 14px 30px -18px rgba(16, 36, 58, 0.45);
+}
+
+/* 2. Reset --------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+}
+
+/* 3. Typography ---------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* 4. Buttons ------------------------------------------------------------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.3rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.button--primary {
+  background: var(--red);
+  color: #fff;
+}
+
+.button--primary:hover {
+  background: var(--red-dark);
+}
+
+.button--secondary {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.button--secondary:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.button--light {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.button--light:hover {
+  border-color: var(--ink);
+}
+
+.button--danger {
+  background: var(--surface);
+  color: var(--red);
+  border-color: #efc2ca;
+}
+
+.button--danger:hover {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
+
+.button--small {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  border-width: 1.5px;
+}
+
+.button--block {
+  width: 100%;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.text-link:hover {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 5. Forms --------------------------------------------------------------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.form-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.form-group--full {
+  grid-column: 1 / -1;
+}
+
+label,
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 0.45rem;
+  padding: 0;
+}
+
+.required::after {
+  content: " *";
+  color: var(--red);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+input[type="search"],
+input[type="month"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(47, 100, 134, 0.15);
+}
+
+input[readonly] {
+  background: var(--grey-soft);
+}
+
+.is-invalid,
+.is-invalid:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(196, 34, 58, 0.1);
+}
+
+.field-error {
+  min-height: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--red);
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.field-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.check-row input {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.2rem;
+  accent-color: var(--red);
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 2.8rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.password-toggle:hover {
+  color: var(--ink);
+}
+
+.caps-warning {
+  font-size: 0.8rem;
+  color: var(--amber);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+/* 6. Badges -------------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--grey-soft);
+  color: var(--ink-soft);
+}
+
+.badge--active,
+.badge--completed,
+.badge--paid,
+.badge--normal,
+.badge--working {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.badge--confirmed,
+.badge--processing,
+.badge--blood-pressure {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.badge--pending,
+.badge--unpaid,
+.badge--urgent,
+.badge--low,
+.badge--blood-glucose,
+.badge--needs-review {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.badge--cancelled,
+.badge--inactive,
+.badge--high,
+.badge--emergency,
+.badge--overdue,
+.badge--missed {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.badge--weight,
+.badge--primary {
+  background: var(--violet-soft);
+  color: var(--violet);
+}
+
+/* 7. Alerts -------------------------------------------------------------- */
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.alert span {
+  flex: 1;
+}
+
+.alert--success {
+  background: var(--green-soft);
+  border-color: #b9e2c9;
+  color: var(--green);
+}
+
+.alert--error {
+  background: var(--red-soft);
+  border-color: #f2c4cc;
+  color: var(--red-dark);
+}
+
+.alert--info {
+  background: var(--blue-soft);
+  border-color: #c6dbea;
+  color: var(--blue);
+}
+
+.alert__close {
+  display: grid;
+  place-items: center;
+  padding: 0.2rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* 8. Utilities ----------------------------------------------------------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .form-grid,
+  .form-grid--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* A button that looks like a small link */
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+.form-grid--1 {
+  grid-template-columns: 1fr;
+}
+
+.mt-1 {
+  margin-top: 1rem;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}

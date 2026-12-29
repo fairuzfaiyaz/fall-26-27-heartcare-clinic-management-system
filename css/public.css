@@ -1,0 +1,986 @@
+/* ==========================================================================
+   HeartCare Clinic - public pages: home (index.php), login, register, 404
+   Uses the tokens, buttons and form styles from style.css.
+   ========================================================================== */
+
+:root {
+  --text-sm: 0.9rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem);
+  --text-hero: clamp(2.3rem, 1.5rem + 3.4vw, 4rem);
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+  --container: 1140px;
+  --header-height: 76px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 12px);
+}
+
+.public {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.public p {
+  max-width: 68ch;
+}
+
+.public ul,
+.public ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+address {
+  font-style: normal;
+}
+
+/* --------------------------------------------------------------------------
+   3. Layout helpers
+   -------------------------------------------------------------------------- */
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-6);
+}
+
+.section-heading {
+  margin-bottom: var(--space-4);
+}
+
+.section-heading p:last-child {
+  color: var(--ink-soft);
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-size: var(--text-xl);
+}
+
+/* Small label with a short pulse line instead of an all-caps eyebrow */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--red);
+}
+
+.section-label::before {
+  content: "";
+  width: 34px;
+  height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 12' fill='none' stroke='%23c4223a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 7h9l3-5 4 9 3-4h15'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+.section-actions {
+  margin-top: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   5. Header & navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: var(--space-3);
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+
+.site-logo__image {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  background: transparent;
+}
+
+.site-logo__text {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.main-nav__link {
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.97rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.main-nav__link:hover {
+  color: var(--ink);
+  background: var(--mist);
+}
+
+.main-nav__link--login {
+  margin-left: var(--space-1);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+.main-nav__link--login:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.main-nav__link--register {
+  background: var(--red);
+  color: #fff;
+  border: 2px solid var(--red);
+}
+
+.main-nav__link--register:hover {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
+  color: #fff;
+}
+
+.menu-toggle {
+  display: none;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   6. Hero (with ECG trace)
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-5) calc(var(--space-6) + 1.5rem);
+  background: var(--surface);
+}
+
+/* The ECG trace runs along the bottom edge of the hero and draws once on load */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 64' preserveAspectRatio='none' fill='none' stroke='%23c4223a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 40h170l14-8 12 8h28l12-4 10 4h30l10-30 14 54 14-44 10 20h276' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    no-repeat center / 100% 100%;
+  clip-path: inset(0 100% 0 0);
+  animation: ecg-reveal 2.4s ease-out 0.3s forwards;
+  pointer-events: none;
+}
+
+@keyframes ecg-reveal {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.hero__container {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.hero__title {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-hero);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.hero__description {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-lg);
+  color: var(--ink-soft);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: var(--space-3);
+}
+
+.hero__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.hero__highlights li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.hero__highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.hero__image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 90px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Highlights strip
+   -------------------------------------------------------------------------- */
+.highlights {
+  background: var(--ink);
+  color: #eaf1f6;
+  padding-block: var(--space-5);
+}
+
+.highlights__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.highlight-card {
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--red);
+}
+
+.highlight-card .highlight-card__title {
+  margin-bottom: 0.35rem;
+  font-size: var(--text-lg);
+  color: #fff;
+}
+
+.highlight-card p {
+  margin: 0;
+  color: #b9c9d8;
+}
+
+/* --------------------------------------------------------------------------
+   8. About
+   -------------------------------------------------------------------------- */
+.about {
+  background: var(--page);
+}
+
+.about__container {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.about__image {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.about__list {
+  margin: var(--space-3) 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.about__list li {
+  position: relative;
+  padding-left: 1.9rem;
+  font-weight: 500;
+}
+
+.about__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--mist)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c4223a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l3 3 5-6'/%3E%3C/svg%3E")
+    no-repeat center / 70%;
+}
+
+/* --------------------------------------------------------------------------
+   9. Services
+   -------------------------------------------------------------------------- */
+.services {
+  background: var(--surface);
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.service-card__image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.service-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-3);
+}
+
+.service-card__title {
+  font-size: 1.15rem;
+}
+
+.service-card__content p {
+  flex: 1;
+  color: var(--ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   10. Doctors
+   -------------------------------------------------------------------------- */
+.doctors {
+  background: var(--mist);
+}
+
+.doctors__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.doctor-card {
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lift);
+}
+
+.doctor-card__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: top;
+}
+
+.doctor-card__content {
+  padding: var(--space-3);
+}
+
+.doctor-card__name {
+  margin-bottom: 0.15rem;
+  font-size: 1.2rem;
+}
+
+.doctor-card__role {
+  margin-bottom: 0.1rem;
+  font-weight: 600;
+  color: var(--red);
+}
+
+.doctor-card__department {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   11. How it works (a real sequence, so numbers stay)
+   -------------------------------------------------------------------------- */
+.how-it-works {
+  background: var(--surface);
+}
+
+.steps__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  counter-reset: none;
+}
+
+.step-card {
+  position: relative;
+  padding-top: var(--space-3);
+  border-top: 3px solid var(--ink);
+}
+
+/* Short red segment on the rule marks the start of the journey */
+.step-card:first-child {
+  border-top-color: var(--red);
+}
+
+.step-card__number {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--blue);
+}
+
+.step-card__title {
+  margin-bottom: 0.35rem;
+  font-size: 1.2rem;
+}
+
+.step-card p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   12. Call to action
+   -------------------------------------------------------------------------- */
+.cta {
+  background: var(--ink);
+  color: #eaf1f6;
+  text-align: center;
+}
+
+.cta__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cta .cta__title {
+  max-width: 22ch;
+  font-size: var(--text-xl);
+  color: #fff;
+}
+
+.cta__content p {
+  color: #b9c9d8;
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: var(--space-2);
+}
+
+.cta .button--secondary {
+  color: #fff;
+  border-color: #fff;
+}
+
+.cta .button--secondary:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   13. Contact
+   -------------------------------------------------------------------------- */
+.contact {
+  background: var(--page);
+}
+
+.contact__container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.contact__details {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background: var(--surface);
+  border-left: 3px solid var(--red);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.contact__details p {
+  margin: 0;
+}
+
+.contact__details a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+
+.contact__details a:hover {
+  color: var(--red);
+}
+
+.contact__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+/* --------------------------------------------------------------------------
+   14. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background: #0b1a2a;
+  color: #b9c9d8;
+}
+
+.footer__container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-5) var(--space-4);
+}
+
+.footer__brand {
+  max-width: 38ch;
+}
+
+.footer__title {
+  margin-bottom: 0.4rem;
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.footer__brand p {
+  margin-bottom: 0.5rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.footer-nav .footer-nav__title {
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.footer-nav__link {
+  width: fit-content;
+  color: #b9c9d8;
+  text-decoration: none;
+}
+
+.footer-nav__link:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+  padding-block: var(--space-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: var(--text-sm);
+}
+
+.footer__bottom p {
+  margin: 0;
+}
+
+.back-to-top {
+  color: #fff;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   15. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .section {
+    padding-block: var(--space-5);
+  }
+
+  .hero__container,
+  .about__container,
+  .contact__container {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .hero__image {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-md);
+  }
+
+  .services__grid,
+  .doctors__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps__list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4) var(--space-3);
+  }
+
+  /* Mobile navigation: toggled by adding .is-open to .main-nav */
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: var(--space-2) 1.25rem var(--space-3);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .main-nav.is-open {
+    display: flex;
+  }
+
+  .main-nav__link {
+    padding: 0.75rem 1rem;
+  }
+
+  .main-nav__link--login,
+  .main-nav__link--register {
+    margin-left: 0;
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --space-6: 3.5rem;
+  }
+
+  .highlights__grid,
+  .services__grid,
+  .doctors__grid,
+  .steps__list {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__actions .button,
+  .cta__actions .button {
+    width: 100%;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Doctor cards without a photo show the initials instead
+   -------------------------------------------------------------------------- */
+.doctor-card__initials {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--blue);
+  background: linear-gradient(160deg, var(--blue-soft), var(--mist));
+}
+
+.doctor-card__fee {
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.site-logo__image {
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Sign in, register and error pages
+   -------------------------------------------------------------------------- */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(47, 100, 134, 0.08), transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(196, 34, 58, 0.07), transparent 40%),
+    var(--page);
+}
+
+.auth-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+  padding-block: 1.1rem;
+}
+
+.auth-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-5);
+  width: min(100% - 2.5rem, var(--container));
+  margin: 0 auto var(--space-4);
+}
+
+.auth-aside {
+  position: relative;
+  align-self: stretch;
+  max-height: 720px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.auth-aside img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.auth-aside__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2rem 1.75rem 1.5rem;
+  color: #fff;
+  background: linear-gradient(to top, rgba(16, 36, 58, 0.92), rgba(16, 36, 58, 0));
+}
+
+.auth-aside__caption h2 {
+  margin-bottom: 0.35rem;
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.auth-aside__caption p {
+  margin: 0;
+  color: #d3dfe8;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+  justify-self: center;
+  padding: 2.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lift);
+}
+
+.auth-card--wide {
+  max-width: 560px;
+}
+
+.auth-card__heading {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.auth-card__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 0.9rem;
+  border-radius: 16px;
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.auth-card__icon .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.auth-card__heading h1 {
+  font-size: 1.7rem;
+}
+
+.auth-card__heading p {
+  margin: 0 auto;
+  color: var(--ink-soft);
+}
+
+.auth-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.auth-form__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.auth-switch {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.demo-box {
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  background: var(--page);
+}
+
+.demo-box h2 {
+  margin-bottom: 0.15rem;
+  font-size: 0.95rem;
+}
+
+.demo-box > p {
+  margin-bottom: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.demo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+.demo-row strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.demo-row span {
+  color: var(--muted);
+}
+
+.forgot-box {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: var(--blue-soft);
+  font-size: 0.9rem;
+  color: var(--blue);
+}
+
+.forgot-box p {
+  margin: 0;
+}
+
+.error-page {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  padding: 2rem;
+  text-align: center;
+}
+
+.error-page__code {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(4rem, 10vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--red);
+}
+
+@media (max-width: 960px) {
+  .auth-main {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-aside {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .auth-card {
+    padding: 1.5rem 1.25rem;
+  }
+}
