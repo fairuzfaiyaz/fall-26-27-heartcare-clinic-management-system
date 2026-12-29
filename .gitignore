@@ -1,0 +1,5 @@
+# Private settings of each computer. Copy config.example.php to config.php.
+config/config.php
+logs/*.log
+.DS_Store
+Thumbs.db

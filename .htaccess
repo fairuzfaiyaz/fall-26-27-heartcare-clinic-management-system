@@ -1,0 +1,2 @@
+# Do not list the files of a folder that has no index page.
+Options -Indexes
